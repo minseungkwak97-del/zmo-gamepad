@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZMO · Adjustable Modular Gamepad</title>
+<meta name="description" content="ZMO: 좌우 모듈이 가운데 레일을 따라 독립적으로 슬라이딩하는, 자세에 맞춰 조절되는 게임패드 콘셉트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>
+/* 모션: reduced-motion 이면 켜지 않는다. 4초 안에 라이브러리가 안 뜨면 기존 reveal 로 복귀 */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");
+setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("m-pre")},4000)}
+</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html">MINSEUNG <b>KWAK</b></a>
+  <nav class="main">
+    <a href="about.html">ABOUT</a>
+    <a href="works.html" aria-current="page">WORKS</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero stage3d">
+    <iframe src="zmo-viewer.html" title="ZMO 3D 모델 — 마우스를 움직이면 회전합니다" loading="eager"></iframe>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="block" id="problem">
+    <div class="wrap nar">
+      <div class="split">
+        <figure class="reveal"><img src="img/problem.png" alt="다양한 자세로 게임패드를 쥔 손과 몸"></figure>
+        <div class="reveal">
+          <div class="label">01 · Problem</div><h2>The player adapts,<br>not the controller</h2>
+          <p>게임패드의 형태는 고정되어 있지만, 그것을 쥔 몸은 가만히 있지 않습니다. 바르게 앉거나 기대거나 누우면 손목의 각도, 어깨의 위치, 두 손 사이의 거리가 달라집니다. 그러나 컨트롤러는 이에 맞출 여지가 거의 없습니다.</p>
+          <p>장시간 플레이에서는 플레이어가 컨트롤러에 맞추게 됩니다. ZMO는 그 반대 방향에서 출발합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="block band">
+    <div class="wrap nar">
+      <div class="split rev">
+        <div class="reveal">
+          <div class="label">02 · Concept</div><h2>One axis at a time,<br>like a gizmo</h2>
+          <p>이름은 3D 모델링에서 오브젝트를 옮길 때 쓰는 기즈모(Gizmo)의 이동 방향에서 가져왔습니다. 기즈모는 다른 축은 건드리지 않고 한 방향으로만 오브젝트를 옮겨 줍니다.</p>
+          <p>이 움직임을 게임패드에 적용했습니다. 몸이 패드에 맞추는 대신, 각 모듈이 자기 축으로 움직여 패드가 몸에 맞춥니다.</p>
+        </div>
+        <figure class="reveal" style="background:#fff"><img src="img/background.png" alt="3D 기즈모의 이동 축"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCTION -->
+  <section class="block">
+    <div class="wrap nar">
+      <div class="split">
+        <figure class="reveal"><img src="img/render1_c.gif" alt="좌우 모듈이 가운데 레일을 따라 독립적으로 움직이는 애니메이션"></figure>
+        <div class="reveal">
+          <div class="label">03 · Key Function</div><h2>Side-to-side width slide</h2>
+          <p>왼쪽과 오른쪽 모듈은 가운데 띠를 따라 각각 독립적으로 슬라이딩합니다. 그립의 은색 버튼을 누르는 동안에만 풀리고, 평소에는 잠겨 있어 플레이 중 의도치 않게 움직이지 않습니다. 고정은 임의의 위치에서 잡아 주는 클램프 방식입니다.</p>
+        </div>
+      </div>
+      <figure class="full reveal" style="margin-top:clamp(40px,6vw,80px)"><img src="img/render2_c.gif" alt="좌우 모듈이 가운데 레일에서 분리되는 애니메이션"></figure>
+    </div>
+  </section>
+
+  <!-- IN HAND -->
+  <section class="block band">
+    <div class="wrap nar">
+      <div class="label reveal">04 · In Use</div>
+      <h2 class="reveal">In the hand</h2>
+      <div class="gal g2 land reveal" style="margin-top:36px"><img src="img/hand_top.png" alt="양손으로 쥔 ZMO 좌우 모듈"><img src="img/a_hands.png" alt="ZMO를 쥔 손"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="block">
+    <div class="wrap nar">
+      <div class="split rev" style="align-items:start">
+        <div class="reveal">
+          <div class="label">05 · Process</div><h2>From sketch to structure</h2>
+        </div>
+        <figure class="reveal" style="background:#fff"><img src="img/sketch.png" alt="ZMO 아이디어 스케치"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CMF -->
+  <section class="block band">
+    <div class="wrap nar">
+      <div class="split">
+        <figure class="reveal"><img src="img/cmf.png" alt="ZMO CMF 보드"></figure>
+        <div class="reveal">
+          <div class="label">06 · CMF</div><h2>Color, material, finish</h2>
+          <ul class="plain" style="margin:24px 0 0">
+            <li>Main 50% <span>Velvet Matte Black Polycarbonate</span></li>
+            <li>Sub 35% <span>Warm Gray Knit Grip</span></li>
+            <li>Sub 10% <span>Satin Silver Anodized Aluminum</span></li>
+            <li>Sub 5% <span>Amber Seam LED</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section class="block">
+    <div class="wrap nar">
+      <div class="split rev">
+        <div class="reveal"><div class="label">07 · Identity</div><h2>Logo</h2></div>
+        <figure class="reveal"><img src="img/logo.gif" alt="ZMO 로고 애니메이션"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLODED -->
+  <section class="block band">
+    <div class="wrap nar">
+      <div class="label reveal">08 · Structure</div>
+      <h2 class="reveal">Structure</h2>
+      <figure class="full reveal" style="margin-top:36px"><img src="img/h_mods.png" alt="ZMO 모듈 구성: 가운데 띠로 연결된 좌우 모듈"></figure>
+      <figure class="full reveal" style="margin-top:12px"><img src="img/i_two.png" alt="ZMO 두 개의 컨트롤러 배치"></figure>
+      <div class="g2s reveal" style="margin-top:12px">
+        <div class="ph half-l" role="img" aria-label="ZMO 디테일 컷: 가운데 띠"></div>
+        <div class="ph half-r" role="img" aria-label="ZMO 디테일 컷: 그립 상단"></div>
+        <figure><img src="img/b_flatlay.png" alt="ZMO 부품 분해 컷"></figure>
+        <figure><img src="img/l_detail_two.jpg" alt="ZMO 두 개의 컨트롤러 디테일"></figure>
+      </div>
+      <div class="gal g2 sq reveal" style="margin-top:12px"><img src="img/j_dpad.png" alt="ZMO 방향키(D-pad)"><img src="img/k_stick.png" alt="ZMO 스틱"></div>
+      <figure class="full reveal" style="margin-top:12px"><img src="img/e_parts.png" alt="ZMO 모듈 분리: 좌우 모듈과 가운데 띠"></figure>
+      <figure class="full reveal" style="margin-top:12px"><img src="img/exploded.png" alt="ZMO 분해도"></figure>
+    </div>
+  </section>
+
+  <!-- BEHANCE + CREDITS -->
+  <section class="block">
+    <div class="wrap cols">
+      <div class="reveal"><div class="label">Full Case Study</div><h2>See the full process<br>on Behance</h2></div>
+      <div class="reveal">
+        <p>배경, 문제 정의, 스케치, CMF, 디테일 컷까지 담은 전체 프로젝트는 Behance에 있습니다.</p>
+        <!-- 게시 후 실제 프로젝트 주소로 교체 -->
+        <a class="btn solid" href="https://www.behance.net/" target="_blank" rel="noopener">Behance 열기 ↗</a>
+        <p class="note" style="margin-top:36px">이 프로젝트는 2026년 제품커뮤니케이션 수업 과제로 진행한 개인 콘셉트 디자인입니다. 콘셉트, 산업 디자인, 3D 모델링, 렌더링, 레이아웃: 곽민승. 일부 렌더와 이미지는 AI 도구로 제작했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="pager"><a href="works.html">← WORKS</a><a href="contact.html">CONTACT →</a></div></div>
+</main>
+
+<footer class="site"><span>© 2026 Minseung Kwak</span><span>Product Communication · Final Assignment</span></footer>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

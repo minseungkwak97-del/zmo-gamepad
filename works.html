@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works · Minseung Kwak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>
+/* 모션: reduced-motion 이면 켜지 않는다. 4초 안에 라이브러리가 안 뜨면 기존 reveal 로 복귀 */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");
+setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("m-pre")},4000)}
+</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html">MINSEUNG <b>KWAK</b></a>
+  <nav class="main">
+    <a href="about.html">ABOUT</a>
+    <a href="works.html" aria-current="page">WORKS</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+  <section class="block page-top">
+    <div class="wrap nar">
+      <div class="label">Works</div>
+      <h2>Works</h2>
+      <div class="works-list">
+        <div class="item reveal">
+          <a class="feature" href="zmo.html">
+            <img src="img/opening.png" alt="ZMO 게임패드" style="aspect-ratio:3/2">
+            <div class="stack"><img src="img/a_hands.png" alt="ZMO를 쥔 손"><img src="img/d_expl.png" alt="ZMO 분해 컷"></div>
+          </a>
+          <p class="cap"><span><b>ZMO</b> &nbsp;Adjustable Modular Gamepad · 제품디자인 · 2026</span><a href="zmo.html">작업 보기 →</a></p>
+        </div>
+        <div class="item reveal">
+          <div class="wire" style="aspect-ratio:9/4"><span>NEXT PROJECT — 작업 추가 시 이 자리에 썸네일</span></div>
+          <p class="cap"><span>다음 작업 · COMING SOON</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><span>© 2026 Minseung Kwak</span><span>Product Communication · Final Assignment</span></footer>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Minseung Kwak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>
+/* 모션: reduced-motion 이면 켜지 않는다. 4초 안에 라이브러리가 안 뜨면 기존 reveal 로 복귀 */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");
+setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("m-pre")},4000)}
+</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html">MINSEUNG <b>KWAK</b></a>
+  <nav class="main">
+    <a href="about.html">ABOUT</a>
+    <a href="works.html">WORKS</a>
+    <a href="contact.html" aria-current="page">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+  <section class="block page-top">
+    <div class="wrap nar">
+      <div class="label">Contact</div>
+      <h2>Contact</h2>
+      <p class="lead">협업이나 작업에 대한 문의는 아래로 연락해 주세요.</p>
+      <div class="contact-list" style="margin-top:40px">
+        <!-- href와 표시 텍스트를 실제 정보로 바꾸세요 -->
+        <a href="mailto:minseung.kwak97@gmail.com"><span>minseung.kwak97@gmail.com</span><small>EMAIL</small></a>
+        <a href="https://www.behance.net/" target="_blank" rel="noopener"><span>Behance — ZMO 프로젝트</span><small>BEHANCE</small></a>
+        <a href="https://www.instagram.com/is_it_ms/" target="_blank" rel="noopener"><span>@is_it_ms</span><small>INSTAGRAM</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><span>© 2026 Minseung Kwak</span><span>Product Communication · Final Assignment</span></footer>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

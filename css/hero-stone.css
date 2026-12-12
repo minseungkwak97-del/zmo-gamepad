@@ -1,0 +1,52 @@
+/* 메인 히어로: 케이블에 매달린 돌 → 눌러서 조각내면 조각 하나하나가 작업이 된다 */
+.sstage{position:relative;height:100vh;height:100svh;min-height:620px;background:var(--stone-bg,#e4e4e3);overflow:hidden;border-bottom:1px solid var(--line)}
+.sstage-fit{position:absolute;left:50%;top:50%;width:547px;height:1050px;margin:-525px 0 0 -273px;transform-origin:50% 50%}
+.sstage-inner{position:absolute;inset:0}
+.sstage .stone-img{position:absolute;left:0;top:0;width:547px;height:1050px;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;
+  /* 사진의 회색 배경이 섹션 배경과 만나는 가장자리를 부드럽게 */
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+
+/* 조각 */
+.sstage .shards{position:absolute;inset:0;visibility:hidden}
+.sstage .shard{position:absolute;inset:0;display:block;pointer-events:none;will-change:transform;color:inherit}
+.sstage .shard .tex{position:absolute;inset:0;background:url(../img/hero-stone.png) 0 0/547px 1050px no-repeat}
+.sstage .shard .work{position:absolute;overflow:hidden;opacity:0;background:#d8d8d5 center/cover no-repeat}
+.sstage .shard .work .pic{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sstage .shard .work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000000a8 100%)}
+/* 아직 없는 작업: 돌 질감을 그대로 두고 라벨만 얹는다 */
+.sstage .shard.ph .work{background:transparent}
+.sstage .shard.ph .work::after{background:linear-gradient(180deg,#0000 35%,#000000b8 100%)}
+.sstage .shard .lab{position:absolute;z-index:2;transform:translate(-50%,-30%);text-align:center;white-space:nowrap;color:#fff;font-size:15px;line-height:1.25;letter-spacing:.06em;text-shadow:0 1px 8px #0008}
+.sstage .shard .lab b{display:block;font-size:20px;letter-spacing:.12em}
+.sstage .shard .lab small{display:block;margin-top:4px;font-size:11px;letter-spacing:.14em;opacity:.8}
+.sstage .shard.ph .lab{color:#f1f1ef}
+.sstage.open .shard[href]{pointer-events:auto;cursor:pointer}
+.sstage.open .shard[href]:hover .pic{transform:scale(1.07)}
+.sstage .shard:focus-visible{outline:none;filter:drop-shadow(0 0 0 #ff5a00) drop-shadow(0 0 3px #ff5a00)}
+
+/* 균열 · 케이블 */
+.sstage .cracks,.sstage .cables{position:absolute;left:0;top:0;width:547px;height:1050px;overflow:visible;pointer-events:none}
+.sstage .cracks path{fill:none;stroke:#111;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:0}
+.sstage .cables line{stroke:#262626;stroke-width:3;stroke-linecap:round}
+.sstage .cables rect{fill:none;stroke:#e8890c;stroke-width:4.5}
+
+/* 눌러야 하는 돌 */
+.sstage .hit{position:absolute;inset:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sstage .hit:focus-visible{background:#ff5a001f}
+.sstage.open .hit{display:none}
+
+/* 안내와 컨트롤 */
+.sstage-hint{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);margin:0;text-align:center;font-size:12px;letter-spacing:.3em;color:#6b6b68;font-weight:500;pointer-events:none;transition:opacity .4s}
+.sstage-hint::after{content:"";display:block;width:1px;height:26px;margin:10px auto 0;background:#6b6b68;transform-origin:top;animation:sstage-tick 2.2s ease-in-out infinite}
+@keyframes sstage-tick{0%,100%{transform:scaleY(.25);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+.sstage.open .sstage-hint{opacity:0}
+.sstage-all,.sstage-reset{position:absolute;z-index:5;font:600 12px/1 "Work Sans","Noto Sans KR",sans-serif;letter-spacing:.18em;color:#111;background:none;padding:14px 22px;border:1px solid #111;cursor:pointer;opacity:0;visibility:hidden;transition:background .2s,color .2s}
+.sstage-all{right:var(--pad);bottom:clamp(18px,4vh,40px)}
+.sstage-reset{left:var(--pad);bottom:clamp(18px,4vh,40px)}
+.sstage-all:hover,.sstage-reset:hover{background:#111;color:#fff}
+.sstage-all:focus-visible,.sstage-reset:focus-visible{outline:2px solid #ff5a00;outline-offset:3px}
+.cursor-tag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:8px 14px;background:#111;color:#fff;font-size:11px;letter-spacing:.2em;font-weight:600;opacity:0;white-space:nowrap}
+@media (pointer:coarse){.cursor-tag{display:none}}
+
+@media (prefers-reduced-motion:reduce){.sstage-hint::after{animation:none}.sstage .shard .work .pic{transition:none}}

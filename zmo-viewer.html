@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZMO</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0b0d;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="importmap">
+{ "imports": { "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:"high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0b0d);
+scene.fog = new THREE.Fog(0x0b0b0d, 1.2, 2.6);
+
+// 환경 반사: 어두운 돔 + 소프트박스
+const pm = new THREE.PMREMGenerator(renderer);
+{ const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16), new THREE.ShaderMaterial({ side:THREE.BackSide,
+    vertexShader:"varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+    fragmentShader:"varying float h; void main(){ gl_FragColor = vec4(mix(vec3(0.03), vec3(0.30), smoothstep(-0.5,1.0,h)), 1.0); }" })));
+  const box = (w,h,x,y,z,c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ color:c, side:THREE.DoubleSide })); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
+  box(6,2.5,0,8,2,new THREE.Color(5,5,5)); box(1.6,5,-8,2,3,new THREE.Color(3,3,3.4)); box(1.6,5,8,1,-3,new THREE.Color(3.4,2.2,1.4));
+  scene.environment = pm.fromScene(env, 0.02).texture; scene.environmentIntensity = 0.55; }
+
+// 라이팅: 키(스포트) + 차가운 필 + 주황 림 + 바닥 글로우
+const key = new THREE.SpotLight(0xffffff, 9, 3, 0.55, 0.8, 1.6); key.position.set(0.35, 0.9, 0.5); key.target.position.set(0,0,0); scene.add(key, key.target);
+const fill = new THREE.PointLight(0x7fa6ff, 0.7, 3, 1.6); fill.position.set(-0.7, 0.2, 0.4); scene.add(fill);
+const rimL = new THREE.PointLight(0xff6a1a, 0.7, 3, 1.6); rimL.position.set(0.7, 0.1, -0.5); scene.add(rimL);
+const rimR = new THREE.PointLight(0xff6a1a, 0.4, 3, 1.6); rimR.position.set(-0.6, -0.1, -0.6); scene.add(rimR);
+const glow = new THREE.Mesh(new THREE.CircleGeometry(0.45, 64), new THREE.MeshBasicMaterial({ map:(() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const r = g.createRadialGradient(128,128,0,128,128,128); r.addColorStop(0,"rgba(255,106,26,.14)"); r.addColorStop(1,"rgba(255,106,26,0)");
+  g.fillStyle = r; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); })(), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+glow.rotation.x = -Math.PI/2; glow.position.y = -0.09; glow.visible = false; // 노란 바닥 빛 제거
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 10);
+const TARGET = new THREE.Vector3(0, 0, 0);
+function resize(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w,h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+const root = new THREE.Group(); scene.add(root); window.__root = root;
+new GLTFLoader().load("assets/keyshot-final.glb", gltf => {
+  const model = gltf.scene;
+  model.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });
+  root.add(model); root.updateMatrixWorld(true);
+  const wb = new THREE.Box3().setFromObject(root); root.position.sub(wb.getCenter(new THREE.Vector3()));
+  glow.position.y = wb.min.y - wb.getCenter(new THREE.Vector3()).y - 0.01;
+  setupRig(model);
+}, undefined, e => console.error("모델 불러오기 실패", e));
+
+// ── 우클릭 1초 이상 누르면: 스틱이 원을 그리며 돌고, 버튼이 순서대로 딸깍 눌린다 ──
+const rig = { sticks:[], btns:[], dpad:[] }; window.__rig = rig; window.__cam = camera;
+function pivotFor(units, at){ const p = new THREE.Object3D(); p.position.copy(root.worldToLocal(at.clone())); root.add(p); root.updateMatrixWorld(true); units.forEach(u => p.attach(u)); return { p, base:p.position.clone() }; }
+function setupRig(model){
+  let top = model; model.traverse(o => { if (o.name === "ZMO_detail_pad_v4") top = o; });
+  root.updateMatrixWorld(true);
+  const stickMeshes = { "-1":[], "1":[] }, ballMeshes = { "-1":[], "1":[] }, units = [], housing = [], decals = [];
+  for (const g of [...top.children]) {
+    const n = g.name;
+    if (/^재질_0[45]/.test(n)) {
+      g.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o), k = (b.min.x+b.max.x)/2 < 0 ? "-1" : "1"; stickMeshes[k].push(o); if (/^재질_05/.test(n)) ballMeshes[k].push(o); } });
+    } else if (/^재질_06_(ABXY|소형_.*윗판)/.test(n)) units.push(g);
+    else if (/^재질_07[ab]/.test(n)) rig.dpad.push(g);
+    else if (/^재질_01/.test(n)) g.traverse(o => { if (o.isMesh) housing.push(o); });
+    else if (/^버튼_문양/.test(n)) g.traverse(o => { if (o.isMesh) decals.push(o); });
+  }
+  for (const k of ["-1","1"]) {
+    const ms = stickMeshes[k]; if (!ms.length) continue;
+    const b = new THREE.Box3(); ms.forEach(m => b.expandByObject(m));
+    const bb = new THREE.Box3(); (ballMeshes[k].length ? ballMeshes[k] : ms).forEach(m => bb.expandByObject(m));
+    const c = bb.getCenter(new THREE.Vector3()); console.log("stick pivot", k, c.toArray().map(v => +v.toFixed(4)), "union y", +b.min.y.toFixed(4), +b.max.y.toFixed(4));
+    // 스틱 윗면 중앙부(하우징 그룹에 섞여 있는 24mm 원판)도 같이 움직이게
+    const extra = housing.filter(o => { const e = new THREE.Box3().setFromObject(o), z = e.getSize(new THREE.Vector3()), q = e.getCenter(new THREE.Vector3());
+      return z.x < 0.026 && z.z < 0.026 && z.y > 0.006 && Math.hypot(q.x - c.x, q.z - c.z) < 0.004; });
+    console.log("stick extras", k, extra.length);
+    rig.sticks.push(pivotFor([...ms, ...extra], c));
+  }
+  for (const u of units) { const b = new THREE.Box3().setFromObject(u); rig.btns.push({ ...pivotFor([u], b.getCenter(new THREE.Vector3())), name:u.name, pulse:0 }); }
+  rig.btns.sort((a, b) => a.base.x - b.base.x);
+  if (rig.dpad.length) { const b = new THREE.Box3(); rig.dpad.forEach(d => b.expandByObject(d)); const c = b.getCenter(new THREE.Vector3());
+    const mine = decals.filter(o => { const q = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); return Math.hypot(q.x - c.x, q.z - c.z) < 0.024 && q.y > c.y - 0.004; });
+    console.log("dpad decals", mine.length);
+    rig.dpadP = pivotFor([...rig.dpad, ...mine], c); }
+  // 버튼 위의 글자/기호(ABXY, ∞ 등)는 해당 버튼과 같이 눌리게
+  for (const o of decals) { if (o.parent === (rig.dpadP && rig.dpadP.p)) continue;
+    const q = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); let best = null, bd = 0.0095;
+    for (const b of rig.btns) { const w = b.p.getWorldPosition(new THREE.Vector3()), d = Math.hypot(q.x - w.x, q.z - w.z); if (d < bd) { bd = d; best = b; } }
+    if (best) best.p.attach(o); }
+  // ── 폭 슬라이드: 아래쪽 ∞ 버튼(좌하/우하)을 좌클릭하면 그쪽 모듈이 눌러서 분리(80mm) ↔ 다시 눌러 결합 ──
+  const S = rig.slide = { objs:[], btn:{ "-1":null, "1":null }, step:[0,0], cur:[0,0], tgt:[0,0] };
+  for (const b of rig.btns) { if (b.name.includes("좌하")) S.btn["-1"] = b; if (b.name.includes("우하")) S.btn["1"] = b; }
+  for (const g of top.children) {
+    if (/^(재질_09|재질_10|ZMO_로고)/.test(g.name)) continue;
+    g.traverse(o => { if (!o.isMesh) return;
+      const e = new THREE.Box3().setFromObject(o), c = (e.min.x + e.max.x) / 2;
+      if ((e.min.x < -0.004 && e.max.x > 0.004) || Math.abs(c) < 0.02) return;
+      S.objs.push({ obj:o, base:o.position.x, side:c < 0 ? -1 : 1, k:1 }); });
+  }
+  for (const q of [...rig.sticks, ...rig.btns, rig.dpadP]) if (q) S.objs.push({ obj:q.p, base:q.p.position.x, side:q.p.position.x < 0 ? -1 : 1, k:0.001 });
+  // ── 시작은 분리 상태 + 로고 불빛(장착될수록 켜짐) ──
+  S.step = [1, 1]; S.cur = [80, 80]; S.tgt = [80, 80]; S.from = [80, 80]; S.t0 = [-99, -99];
+  { let L = null; top.traverse(o => { if (!L && o.isMesh && /ZMO_logo/.test(o.name)) L = o; });
+    if (L) { let m = Array.isArray(L.material) ? L.material[0] : L.material; L.material = m = m.clone();
+      L.updateWorldMatrix(true, false); const cxw = new THREE.Box3().setFromObject(L).getCenter(new THREE.Vector3()).x;
+      const uni = { uGL:{ value:0 }, uGR:{ value:0 }, uCX:{ value:cxw }, uT:{ value:0 } };
+      // 월드 x 기준으로 로고 왼쪽/오른쪽 절반을 따로: 꺼짐=회색, 켜짐=주황 그라데이션(천천히 흐름)
+      m.onBeforeCompile = sh => { Object.assign(sh.uniforms, uni);
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vWX;")
+          .replace("#include <project_vertex>", "#include <project_vertex>\nvWX = (modelMatrix * vec4(transformed, 1.0)).x;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vWX; uniform float uGL, uGR, uCX, uT;")
+          .replace("#include <map_fragment>", `#include <map_fragment>
+            float lg = vWX < uCX ? uGL : uGR;
+            float lm = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b));
+            float fl = 0.5 + 0.5 * sin(vWX * 140.0 + uT * 0.9);
+            vec3 litC = vec3(1.0, 0.22 + 0.22 * fl, 0.0) * smoothstep(0.05, 0.5, lm);
+            diffuseColor.rgb = mix(vec3(0.42) * lm, litC, lg);`)
+          .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += litC * lg * 0.9;"); };
+      m.customProgramCacheKey = () => "zmo-logo";
+      S.logo = { uni }; } }
+ console.log("slide objs", S.objs.length, "btns", !!S.btn["-1"], !!S.btn["1"]);
+  console.log("rig", rig.sticks.length, "sticks", rig.btns.length, "buttons", !!rig.dpadP);
+}
+let audio = null;
+function click(){ try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "square"; o.frequency.setValueAtTime(1800, audio.currentTime); o.frequency.exponentialRampToValueAtTime(300, audio.currentTime + 0.03);
+  g.gain.setValueAtTime(0.05, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.05);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.06); } catch(e){} }
+let holdTimer = 0, active = false, act = 0, lastIdx = -1, lastDp = -1;
+addEventListener("contextmenu", e => e.preventDefault());
+addEventListener("pointerdown", e => { if (e.button === 2) { clearTimeout(holdTimer); holdTimer = setTimeout(() => { active = true; }, 1000); } });
+addEventListener("pointerup", e => { if (e.button === 2) { clearTimeout(holdTimer); active = false; } });
+addEventListener("blur", () => { clearTimeout(holdTimer); active = false; });
+const ray = new THREE.Raycaster(), STEPS = [0, 80];
+// 화면 기준 반경 판정: 버튼 투영 위치에서 버튼 반경(최소 24px) 안이면 올라간 것으로 본다
+const _w = new THREE.Vector3(), _r = new THREE.Vector3();
+function slideButtonAt(){
+  if (!rig.slide) return null;
+  camera.updateMatrixWorld(true); root.updateMatrixWorld(true);
+  _r.setFromMatrixColumn(camera.matrixWorld, 0);
+  let best = null, bd = 1e9;
+  for (const k of ["-1","1"]) { const b = rig.slide.btn[k]; if (!b) continue;
+    b.p.getWorldPosition(_w); const p = _w.clone().project(camera), q = _w.clone().addScaledVector(_r, 0.011).project(camera);
+    const dx = (p.x - ptr.x) * innerWidth / 2, dy = (p.y + ptr.y) * innerHeight / 2, rpx = Math.max(24, Math.abs(q.x - p.x) * innerWidth / 2), d = Math.hypot(dx, dy);
+    if (d < rpx && d < bd) { bd = d; best = { k:+k, b }; } }
+  return best;
+}
+addEventListener("pointerdown", e => {
+  if (e.button !== 0) return;
+  onMove(e.clientX, e.clientY);
+  if (!rig.slide) return;
+  const i = e.clientX < innerWidth / 2 ? 0 : 1, h = { b: rig.slide.btn[i ? "1" : "-1"] || { pulse: 0 } };
+  const S = rig.slide;
+  S.from[i] = S.cur[i]; S.t0[i] = lastT; S.step[i] = (S.step[i] + 1) % STEPS.length; S.tgt[i] = STEPS[S.step[i]];
+  h.b.pulse = 1; click();
+});
+let lastT = 0, hoverFreeze = false, freezeUntil = 0; window.__hit = () => slideButtonAt();
+function updateRig(t){
+  const dt = Math.min(Math.max(t - lastT, 0), 0.05); lastT = t;
+  act += ((active ? 1 : 0) - act) * 0.12;
+  rig.sticks.forEach((s, i) => { const a = 0.2 * act, ph = t * 3.2 + i * Math.PI;
+    s.p.rotation.set(Math.sin(ph) * a, 0, Math.cos(ph) * a); });
+  if (rig.slide) { const S = rig.slide;
+    for (let i = 0; i < 2; i++) { const p = Math.min(1, (t - (S.t0[i] || -99)) / 2.2), e = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; S.cur[i] = S.from[i] + (S.tgt[i] - S.from[i]) * e; }
+    for (const q of S.objs) q.obj.position.x = q.base + q.side * S.cur[q.side < 0 ? 0 : 1] * q.k;
+    if (S.logo) { const u = S.logo.uni;
+      u.uGL.value += ((1 - S.cur[0] / STEPS[1]) - u.uGL.value) * 0.1;   // 왼쪽 모듈을 붙이면 왼쪽 로고
+      u.uGR.value += ((1 - S.cur[1] / STEPS[1]) - u.uGR.value) * 0.1;   // 오른쪽 모듈을 붙이면 오른쪽 로고
+      u.uT.value = t; }
+    const hb = slideButtonAt(); if (hb) freezeUntil = t + 0.4; hoverFreeze = t < freezeUntil; renderer.domElement.style.cursor = "pointer"; }
+  const n = rig.btns.length;
+  if (n) {
+    const ph = t * 5, idx = Math.floor(ph) % n, local = ph % 1;
+    rig.btns.forEach((b, j) => { const d = (active && j === idx) ? Math.sin(Math.min(1, local * 1.6) * Math.PI) : 0;
+      b.p.position.y = b.base.y - Math.max(d, b.pulse) * 0.0018; b.pulse = Math.max(0, b.pulse - dt * 6); });
+    if (active && idx !== lastIdx) click();
+    lastIdx = active ? idx : -1;
+  }
+  if (rig.dpadP) {   // 십자키: 위 → 오른쪽 → 아래 → 왼쪽 순서로 한 방향씩 꾹꾹
+    const ph = t * 2.4, i = Math.floor(ph) % 4, local = ph % 1;
+    const d = active ? Math.sin(Math.min(1, local * 1.4) * Math.PI) : 0, A = 0.13 * d;
+    const rx = i === 0 ? -A : i === 2 ? A : 0, rz = i === 1 ? -A : i === 3 ? A : 0;
+    rig.dpadP.p.rotation.x += (rx - rig.dpadP.p.rotation.x) * 0.5;
+    rig.dpadP.p.rotation.z += (rz - rig.dpadP.p.rotation.z) * 0.5;
+    if (active && i !== lastDp) click();
+    lastDp = active ? i : -1;
+  }
+}
+
+// 마우스 -> 카메라: 마우스 위치로 회전, 가운데에 가까울수록 확대, 휠로 추가 줌
+const ptr = { x:0, y:0 }, cur = { az:0.25, po:0.95, d:0.95 };
+let wheel = 0, wheelT = 0;
+const onMove = (x, y) => { ptr.x = x/innerWidth*2-1; ptr.y = y/innerHeight*2-1; };
+addEventListener("pointermove", e => onMove(e.clientX, e.clientY));
+addEventListener("wheel", e => { wheelT = Math.max(-0.35, Math.min(0.35, wheelT + e.deltaY * 0.0006)); }, { passive:true });
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), dt = Math.min(clock.getDelta(), 0.05);
+  const k = 0.03;
+  const idle = Math.sin(t * 0.4) * 0.12;                    // 마우스가 없을 때도 살짝 숨 쉬듯 움직임
+  const az = ptr.x * 0.55 + idle * 0.5, po = 1.0 - ptr.y * 0.25;  // 좌우 ±66°, 위아래 기울기
+  const near = 1 - Math.min(1, Math.hypot(ptr.x, ptr.y));   // 가운데에 가까울수록 1
+  const d = 1.05 - near * 0.38 + wheel;                     // 가운데 = 확대
+  wheel += (wheelT - wheel) * 0.1;
+  if (!hoverFreeze) { cur.az += (az - cur.az) * k; cur.po += (po - cur.po) * k; cur.d += (d - cur.d) * k; }   // 슬라이드 버튼 위에서는 카메라를 멈춰 눌리기 쉽게
+  camera.position.set(
+    TARGET.x + cur.d * Math.sin(cur.po) * Math.sin(cur.az),
+    TARGET.y + cur.d * Math.cos(cur.po),
+    TARGET.z + cur.d * Math.sin(cur.po) * Math.cos(cur.az));
+  camera.lookAt(TARGET);
+  // 라이트가 천천히 돌며 반사가 살아 움직이게
+  key.position.set(Math.sin(t*0.25)*0.5, 0.9, 0.5 + Math.cos(t*0.25)*0.2);
+  rimL.position.x = 0.7 * Math.cos(t*0.3); rimL.position.z = -0.5 + 0.2 * Math.sin(t*0.3);
+  updateRig(t);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
