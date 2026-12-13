@@ -87,15 +87,15 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 .intro-project:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .intro-project:focus-visible .intro-preview { opacity: 1; }
 @keyframes intro-preview-pan {
-  from { object-position: 38% 50%; }
-  to { object-position: 62% 50%; }
+  from { padding-inline: 3% 11%; }
+  to { padding-inline: 11% 3%; }
 }
 @media (min-width: 900px) {
   .intro-project .intro-preview {
     width: min(378%, calc(50vw + 50% - 28px));
     max-width: none;
     object-fit: contain;
-    padding: 3% 8%;
+    padding: 3% 7%;
   }
   .intro-project:focus-visible .intro-preview { pointer-events: auto; }
 }
