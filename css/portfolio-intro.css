@@ -40,15 +40,20 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 .intro-materials > * {
   box-sizing: border-box;
   aspect-ratio: 234 / 404;
+  --intro-offset: -105%;
+  animation: intro-panel 950ms cubic-bezier(.22, .61, .36, 1) both;
 }
+.intro-materials > :nth-child(2) {
+  --intro-offset: 105%;
+  animation-delay: 60ms;
+}
+.intro-materials > :nth-child(3) { animation-delay: 120ms; }
 .intro-project {
   position: relative;
   display: block;
   overflow: hidden;
   background: var(--bg2);
   color: #fff;
-  --intro-offset: 105%;
-  animation: intro-panel 700ms cubic-bezier(.23, 1, .32, 1) both;
 }
 .intro-project img {
   position: absolute;
@@ -58,7 +63,7 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 }
 .intro-cover { object-fit: cover; }
 .intro-project .intro-preview {
-  object-fit: cover;
+  object-fit: contain;
   background: #111;
   opacity: 0;
   transition: opacity 240ms ease-out;
@@ -81,8 +86,8 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 .intro-project:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .intro-project:focus-visible .intro-preview { opacity: 1; }
 @keyframes intro-preview-pan {
-  from { transform: translateX(-10%) scale(1.24); }
-  to { transform: translateX(10%) scale(1.24); }
+  from { transform: translateX(-4%) scale(1.1); }
+  to { transform: translateX(4%) scale(1.1); }
 }
 @media (hover: hover) and (pointer: fine) {
   .intro-project:hover .intro-preview {
@@ -126,7 +131,7 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-project, .intro-leaving { animation: none; }
+  .intro-materials > *, .intro-leaving, .intro-leaving .intro-project { animation: none; }
   .intro-project .intro-preview, .intro-placeholder .wire { transition: none; }
   .intro-project:hover .intro-preview { animation: none; }
 }
