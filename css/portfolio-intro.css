@@ -1,4 +1,4 @@
-﻿html:has(.portfolio-intro[open]) { overflow: hidden; }
+html:has(.portfolio-intro[open]) { overflow: hidden; }
 
 .portfolio-intro[open] {
   position: fixed;
@@ -12,7 +12,7 @@
   max-width: none;
   max-height: none;
   color: #20201e;
-  background: #f6f5f1;
+  background: var(--bg, #fff);
   font-family: "Work Sans", system-ui, sans-serif;
 }
 .portfolio-intro::backdrop { background: transparent; }
@@ -37,19 +37,50 @@
   width: min(100%, 640px, 84vh);
   overflow: hidden;
 }
-.intro-materials img {
-  display: block;
-  width: 100%;
+.intro-materials > * {
+  box-sizing: border-box;
   aspect-ratio: 234 / 404;
-  object-fit: cover;
-  --intro-offset: -105%;
+}
+.intro-project {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--bg2);
+  color: #fff;
+  --intro-offset: 105%;
   animation: intro-panel 700ms cubic-bezier(.23, 1, .32, 1) both;
 }
-.intro-materials img:nth-child(2) {
-  --intro-offset: 105%;
-  animation-delay: 85ms;
+.intro-project img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.intro-materials img:nth-child(3) { animation-delay: 170ms; }
+.intro-cover { object-fit: cover; }
+.intro-project .intro-preview {
+  object-fit: contain;
+  background: #111;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.intro-project-name {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(6px, 1.4vw, 14px);
+  font-size: .75rem;
+  background: #111;
+  color: #fff;
+}
+.intro-project:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.intro-project:focus-visible .intro-preview { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .intro-project:hover .intro-preview { opacity: 1; }
+}
+@media (hover: none) {
+  .intro-project .intro-preview { opacity: 1; }
+}
 @keyframes intro-panel {
   from { transform: translateY(var(--intro-offset)); }
 }
@@ -73,7 +104,7 @@
 .intro-action button span { margin-left: 12px; }
 .intro-action button:focus-visible { outline: 2px solid #20201e; outline-offset: 4px; }
 .intro-leaving { animation: intro-away 520ms cubic-bezier(.23, 1, .32, 1) both; }
-.intro-leaving .intro-materials img { animation: intro-panel-away 420ms cubic-bezier(.23, 1, .32, 1) both; }
+.intro-leaving .intro-project { animation: intro-panel-away 420ms cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes intro-panel-away {
   to { transform: translateY(var(--intro-offset)); }
 }
@@ -82,5 +113,6 @@
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-materials img, .intro-leaving { animation: none; }
+  .intro-project, .intro-leaving { animation: none; }
+  .intro-project .intro-preview { transition: none; }
 }
