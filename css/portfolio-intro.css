@@ -1,0 +1,86 @@
+﻿html:has(.portfolio-intro[open]) { overflow: hidden; }
+
+.portfolio-intro[open] {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  color: #20201e;
+  background: #f6f5f1;
+  font-family: "Work Sans", system-ui, sans-serif;
+}
+.portfolio-intro::backdrop { background: transparent; }
+.intro-layout {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(22px, 4vh, 48px);
+  padding: 24px;
+}
+.intro-name {
+  font-size: .72rem;
+  letter-spacing: .24em;
+  font-weight: 600;
+}
+.intro-materials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 24px);
+  width: min(100%, 640px, 84vh);
+  overflow: hidden;
+}
+.intro-materials img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 234 / 404;
+  object-fit: cover;
+  --intro-offset: -105%;
+  animation: intro-panel 700ms cubic-bezier(.23, 1, .32, 1) both;
+}
+.intro-materials img:nth-child(2) {
+  --intro-offset: 105%;
+  animation-delay: 85ms;
+}
+.intro-materials img:nth-child(3) { animation-delay: 170ms; }
+@keyframes intro-panel {
+  from { transform: translateY(var(--intro-offset)); }
+}
+.intro-action { text-align: center; }
+.intro-action h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.intro-action button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #20201e;
+  border-radius: 0;
+  cursor: pointer;
+  color: #fff;
+  background: #20201e;
+  font: 500 .85rem "Work Sans", system-ui, sans-serif;
+}
+.intro-action button span { margin-left: 12px; }
+.intro-action button:focus-visible { outline: 2px solid #20201e; outline-offset: 4px; }
+.intro-leaving { animation: intro-away 520ms cubic-bezier(.23, 1, .32, 1) both; }
+.intro-leaving .intro-materials img { animation: intro-panel-away 420ms cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes intro-panel-away {
+  to { transform: translateY(var(--intro-offset)); }
+}
+@keyframes intro-away {
+  48% { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-materials img, .intro-leaving { animation: none; }
+}
