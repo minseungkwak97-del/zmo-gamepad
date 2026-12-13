@@ -9,13 +9,18 @@
     <div class="intro-layout">
       <div class="intro-name">MINSEUNG KWAK</div>
       <div class="intro-materials">
-        <div class="wire" aria-hidden="true"></div>
+        <div class="intro-placeholder" aria-hidden="true">
+          <img src="img/intro-metal.webp" alt="">
+          <div class="wire"></div>
+        </div>
         <a class="intro-project" href="zmo.html" aria-label="ZMO gamepad">
           <img class="intro-cover" src="img/intro-wood.webp" alt="">
           <img class="intro-preview" src="img/opening.png" alt="">
-          <span class="intro-project-name">ZMO <span aria-hidden="true">?</span></span>
         </a>
-        <div class="wire" aria-hidden="true"></div>
+        <div class="intro-placeholder" aria-hidden="true">
+          <img src="img/intro-stone.webp" alt="">
+          <div class="wire"></div>
+        </div>
       </div>
       <div class="intro-action">
         <h1 id="portfolio-intro-title">민승곽 포트폴리오</h1>

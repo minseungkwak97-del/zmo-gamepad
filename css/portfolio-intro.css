@@ -63,20 +63,26 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
   opacity: 0;
   transition: opacity 240ms ease-out;
 }
-.intro-project-name {
+.intro-placeholder { position: relative; }
+.intro-placeholder img, .intro-placeholder .wire {
   position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: space-between;
-  padding: clamp(6px, 1.4vw, 14px);
-  font-size: .75rem;
-  background: #111;
-  color: #fff;
+  inset: 0;
+  box-sizing: border-box;
+}
+.intro-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.intro-placeholder .wire {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
 }
 .intro-project:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .intro-project:focus-visible .intro-preview { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .intro-project:hover .intro-preview { opacity: 1; }
+  .intro-project:hover .intro-preview,
+  .intro-placeholder:hover .wire { opacity: 1; }
 }
 @media (hover: none) {
   .intro-project .intro-preview { opacity: 1; }
@@ -114,5 +120,5 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-project, .intro-leaving { animation: none; }
-  .intro-project .intro-preview { transition: none; }
+  .intro-project .intro-preview, .intro-placeholder .wire { transition: none; }
 }
