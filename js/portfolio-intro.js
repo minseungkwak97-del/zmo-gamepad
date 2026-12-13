@@ -23,7 +23,7 @@
         </div>
       </div>
       <div class="intro-action">
-        <h1 id="portfolio-intro-title">민승곽 포트폴리오</h1>
+        <h1 id="portfolio-intro-title">Minseung Kwak Portfolio</h1>
         <button type="button" autofocus>Enter portfolio <span aria-hidden="true">↗</span></button>
       </div>
     </div>`;
