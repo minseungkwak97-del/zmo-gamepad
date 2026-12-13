@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const seen = 'portfolio-intro-seen';
   try { if (sessionStorage.getItem(seen)) return; } catch {}
   const intro = document.createElement('dialog');
@@ -14,14 +14,18 @@
         <img src="img/intro-stone.webp" alt="">
       </div>
       <div class="intro-action">
-        <h1 id="portfolio-intro-title">Product Design Portfolio</h1>
+        <h1 id="portfolio-intro-title">민승곽 포트폴리오</h1>
         <button type="button" autofocus>Enter portfolio <span aria-hidden="true">↗</span></button>
       </div>
     </div>`;
 
+  const button = intro.querySelector('button');
+
   function enter(event) {
     event.preventDefault();
-    if (intro.classList.contains('intro-leaving')) return;
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    button.setAttribute('aria-disabled', 'true');
+    button.textContent = '로딩 중…';
     try { sessionStorage.setItem(seen, '1'); } catch {}
     const finish = () => {
       intro.close();
@@ -33,13 +37,13 @@
       }
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      finish();
+      setTimeout(finish, 1000);
       return;
     }
-    intro.classList.add('intro-leaving');
-    setTimeout(finish, 520);
+    setTimeout(() => intro.classList.add('intro-leaving'), 480);
+    setTimeout(finish, 1000);
   }
-  intro.querySelector('button').addEventListener('click', enter);
+  button.addEventListener('click', enter);
   intro.addEventListener('cancel', enter);
   document.body.prepend(intro);
   intro.showModal();
