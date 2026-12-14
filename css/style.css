@@ -68,8 +68,8 @@ ul.plain li span{color:var(--mute);font-size:14px;text-align:right}
 .note{border-left:2px solid var(--accent);padding:4px 0 4px 18px;color:var(--mute);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tags span{border:1px solid var(--line);padding:5px 12px;font-size:12px;color:var(--mute);letter-spacing:.06em}
-.light{background:#fff;color:#111}
-.light p{color:#333}
+.light{background:var(--bg);color:var(--fg)}
+.light p{color:var(--light-section-text, #333)}
 
 /* contact */
 .contact-list a{display:flex;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,2.2vw,28px);transition:.2s}
@@ -198,7 +198,7 @@ body.at-top .readline,body.at-top .readtag{opacity:0}
 .split.rev{grid-template-columns:1fr 1fr}
 .split figure{margin:0}.split figure img{width:100%;display:block}
 .split h2{margin-bottom:20px}.split p{max-width:28em}
-section.block.band{background:#efefee}
+section.block.band{background:var(--band-bg, #efefee)}
 @media(max-width:760px){.split{grid-template-columns:1fr}.split.rev > :first-child{order:2}}
 
 /* image-first: wider column, image gets most of the row */
@@ -211,7 +211,7 @@ section.block.band{background:#efefee}
 
 /* artemide-style bands on all pages */
 section.page-top.band{background:transparent}
-.band .wire{background:#e6e6e4}
+.band .wire{background:var(--band-wire-bg, #e6e6e4)}
 
 /* bigger images on home / about / works */
 .track.auto .slide{flex:0 0 92%}
@@ -265,6 +265,10 @@ main > section:last-of-type{padding-bottom:max(160px,55vh)}
   --mute: #b5b5b1;
   --accent-text: #ff9a65;
   --header-shade: #141414ee;
+  --header-scrolled: #141414f5;
+  --band-bg: #222;
+  --band-wire-bg: #282828;
+  --light-section-text: var(--text);
 }
 .portfolio-intro {
   color-scheme: light;

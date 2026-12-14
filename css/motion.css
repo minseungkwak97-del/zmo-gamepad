@@ -11,7 +11,7 @@
 /* ---- 헤더: 흰 그라데이션 제거, 어두운 이미지 위에서만 밝은 글자 ---- */
 /* 밝은 본문 위: 반투명 흰 바(본문 글자와 겹치지 않게) / 어두운 이미지 위나 맨 위: 바 없음 */
 header.site{background:none;transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .4s ease,backdrop-filter .4s ease}
-body:not(.at-top):not(.hdr-dark-l):not(.hdr-dark-r):not(.on-dark) header.site{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body:not(.at-top):not(.hdr-dark-l):not(.hdr-dark-r):not(.on-dark) header.site{background:var(--header-scrolled, rgba(255,255,255,.96));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
 /* 자동으로 흐르는 슬라이더: 양끝에서 글자와 이미지가 날것으로 잘려 보이지 않도록 가장자리를 부드럽게 */
 .track.auto{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
