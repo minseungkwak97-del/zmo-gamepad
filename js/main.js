@@ -108,7 +108,7 @@ document.querySelectorAll("[data-slider][data-auto]").forEach(sl=>{
   new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(sl);
   function tick(t){
     const dt=Math.min(40,t-last||16); last=t;
-    if(visible&&!paused){
+    if(visible&&!paused&&!tr.matches(":focus-within")){
       pos+=SPEED*dt/16;
       if(Math.abs(boost)>0.5){const s=boost*Math.min(1,0.12*dt/16); pos+=s; boost-=s;} else boost=0;
       const h=half(); if(pos>=h) pos-=h; if(pos<0) pos+=h;
