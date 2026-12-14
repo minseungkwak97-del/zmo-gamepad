@@ -15,7 +15,7 @@
         </div>
         <a class="intro-project" href="zmo.html" aria-label="ZMO gamepad">
           <img class="intro-cover" src="img/intro-wood.webp" alt="">
-          <img class="intro-preview" src="img/intro-gamepad-full.webp" alt="">
+          <img class="intro-preview" src="img/intro-gamepad-panel.webp" alt="">
         </a>
         <div class="intro-placeholder" aria-hidden="true">
           <img src="img/intro-stone.webp" alt="">
