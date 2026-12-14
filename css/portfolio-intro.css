@@ -123,17 +123,22 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 }
 .intro-action button span { margin-left: 12px; }
 .intro-action button:focus-visible { outline: 2px solid #20201e; outline-offset: 4px; }
-.intro-leaving { animation: intro-away 520ms cubic-bezier(.23, 1, .32, 1) both; }
-.intro-leaving .intro-project { animation: intro-panel-away 420ms cubic-bezier(.23, 1, .32, 1) both; }
+.intro-leaving { animation: intro-away 1000ms ease both; }
+.intro-leaving .intro-materials { pointer-events: none; }
+.intro-leaving .intro-materials > * {
+  animation: intro-panel-away 850ms cubic-bezier(.22, .61, .36, 1) both;
+}
+.intro-leaving .intro-materials > :nth-child(2) { animation-delay: 60ms; }
+.intro-leaving .intro-materials > :nth-child(3) { animation-delay: 120ms; }
 @keyframes intro-panel-away {
   to { transform: translateY(var(--intro-offset)); }
 }
 @keyframes intro-away {
-  48% { opacity: 1; }
+  80% { opacity: 1; }
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-materials > *, .intro-leaving, .intro-leaving .intro-project { animation: none; }
+  .intro-materials > *, .intro-leaving, .intro-leaving .intro-materials > * { animation: none; }
   .intro-project .intro-preview, .intro-placeholder .wire { transition: none; }
   .intro-project:hover .intro-preview { animation: none; }
 }

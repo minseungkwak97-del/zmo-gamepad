@@ -35,7 +35,6 @@
     event.preventDefault();
     if (button.getAttribute('aria-disabled') === 'true') return;
     button.setAttribute('aria-disabled', 'true');
-    button.textContent = '로딩 중…';
     try { sessionStorage.setItem(seen, '1'); } catch {}
     const finish = () => {
       intro.close();
@@ -47,10 +46,10 @@
       }
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTimeout(finish, 1000);
+      finish();
       return;
     }
-    setTimeout(() => intro.classList.add('intro-leaving'), 480);
+    intro.classList.add('intro-leaving');
     setTimeout(finish, 1000);
   }
   intro.querySelector('.intro-project').addEventListener('click', () => {
