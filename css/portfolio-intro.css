@@ -64,7 +64,7 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 .intro-cover { object-fit: cover; }
 .intro-project .intro-preview {
   object-fit: cover;
-  object-position: 15% 50%;
+  object-position: 0% 50%;
   pointer-events: none;
   background: #111;
   opacity: 0;
@@ -88,8 +88,8 @@ html:has(.portfolio-intro[open]) { overflow: hidden; }
 .intro-project:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .intro-project:focus-visible .intro-preview { opacity: 1; }
 @keyframes intro-preview-pan {
-  from { object-position: 15% 50%; }
-  to { object-position: 85% 50%; }
+  from { object-position: 0% 50%; }
+  to { object-position: 100% 50%; }
 }
 @media (hover: hover) and (pointer: fine) {
   .intro-project:hover .intro-preview {
