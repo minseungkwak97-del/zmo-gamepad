@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="js/theme.js"></script>
-<link rel="stylesheet" href="css/style.css?v=mono2">
-<link rel="stylesheet" href="css/motion.css?v=theme2">
+<link rel="stylesheet" href="css/style.css?v=tools">
+<link rel="stylesheet" href="css/motion.css?v=view">
 <script>
 /* 모션: reduced-motion 이면 켜지 않는다. 4초 안에 라이브러리가 안 뜨면 기존 reveal 로 복귀 */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");
@@ -59,7 +59,12 @@ setTimeout(function(){if(!window.__motionReady)document.documentElement.classLis
     <div class="wrap nar cols">
       <div><div class="label">Tools</div><h2>Tools I Use</h2></div>
       <div>
-        <div class="tools"><div class="wire sq"><span>Rhino</span></div><div class="wire sq"><span>KeyShot</span></div><div class="wire sq"><span>Max</span></div><div class="wire sq"><span>Figma</span></div></div>
+        <div class="tools">
+          <figure class="tool"><div class="tool-icon"><img src="img/tool-rhino.png" alt=""></div><figcaption>Rhino</figcaption></figure>
+          <figure class="tool"><div class="tool-icon"><img src="img/tool-keyshot.png" alt=""></div><figcaption>KeyShot</figcaption></figure>
+          <figure class="tool"><div class="tool-icon"><img src="img/tool-3ds-max.png" alt=""></div><figcaption>3ds Max</figcaption></figure>
+          <figure class="tool"><div class="tool-icon"><img src="img/tool-figma.svg" alt=""></div><figcaption>Figma</figcaption></figure>
+        </div>
         <p class="note" style="margin-top:28px">일부 이미지는 AI 도구로 제작했으며, 작업물마다 해당 여부를 표기합니다.</p>
       </div>
     </div>

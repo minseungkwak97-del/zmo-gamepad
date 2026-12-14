@@ -75,7 +75,7 @@ html.m-leaving body{opacity:0;transition:opacity .45s ease;animation:none;pointe
 .m-cursor.link i{width:40px;height:40px;background:transparent;border-color:#fff}
 .m-cursor.view{mix-blend-mode:normal}
 .m-cursor.view i{width:88px;height:88px;background:var(--accent)}
-.m-cursor.view b{opacity:1}
+.m-cursor.view b{color:var(--on-accent, var(--bg));opacity:1}
 html.m-cur-view,html.m-cur-view *{cursor:none!important}
 .m-cursor:not(.view):not(.link) i{opacity:0}
 
