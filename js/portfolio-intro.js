@@ -1,6 +1,7 @@
 (() => {
   const seen = 'portfolio-intro-seen';
-  try { if (sessionStorage.getItem(seen)) return; } catch {}
+  const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  try { if (!isReload && sessionStorage.getItem(seen)) return; } catch {}
   const intro = document.createElement('dialog');
   if (typeof intro.showModal !== 'function') return;
   intro.className = 'portfolio-intro';
