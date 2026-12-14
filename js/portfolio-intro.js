@@ -7,7 +7,7 @@
   intro.setAttribute('aria-labelledby', 'portfolio-intro-title');
   intro.innerHTML = `
     <div class="intro-layout">
-      <div class="intro-name">MINSEUNG KWAK</div>
+      <div class="intro-name">Form · Material · Sensation</div>
       <div class="intro-materials">
         <div class="intro-placeholder" aria-hidden="true">
           <img src="img/intro-metal.webp" alt="">
